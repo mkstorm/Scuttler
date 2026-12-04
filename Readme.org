@@ -40,7 +40,10 @@ cd @"location"
 The tool will always look for a favourite before resolving a potential path.
 
 * Improvements
+- Add function to add/remove locations from CLI
 - Add Piping handling.
 - Add locations type e.g ssh location.
 - Add completion
 - Add files as locations
+- Add visited locations tracking
+  - Add fzf support for locations

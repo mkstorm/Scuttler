@@ -33,7 +33,7 @@ We can freely add and remove locations.
 ** Navigation
 The tool focuses on static favourites as a way to get around quickly.
 
-Then to "cd" into another directory, if a favourite is added, we can:
+Then to ~cd~ into another directory, if a favourite is added, we can:
 #+begin_quote
 cd @"location"
 #+end_quote

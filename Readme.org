@@ -26,18 +26,18 @@ All files are kept in:
 #+end_quote
 It includes, Locations list and shell wrapper.
 
-** Favourite
+** Locations
 The locations are a static list.
 We can freely add and remove locations.
 
 ** Navigation
-The tool focuses on static favourites as a way to get around quickly.
+The tool focuses on static locations as a way to get around quickly.
 
-Then to ~cd~ into another directory, if a favourite is added, we can:
+Then to ~cd~ into another directory, if a location is added, we can:
 #+begin_quote
 cd @"location"
 #+end_quote
-The tool will always look for a favourite before resolving a potential path.
+The tool will always look for a location before resolving a potential path.
 
 * Improvements
 - Add function to add/remove locations from CLI

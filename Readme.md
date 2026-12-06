@@ -1,45 +1,28 @@
-#+TITLE: Readme
-
-* About
+# About
 A Cli tool written in rust to integrate with the `cd` command, to add quick access to saved locations
 Its made to explore the capabilities of clap and for my own needs in my day to day terminal uses.
 
-* Prerequisites
-- The shell wrapper from the repository in.
-  #+begin_quote
-  ~/.config/scuttler/scuttle.sh
-  #+end_quote
-- Source the shell wrapper in '.bashrc'.
-  #+begin_quote
-  source "$HOME/.config/scuttler/scuttle.sh"
-  #+end_quote
+# Prerequisites
+- The shell wrapper from the repository in `~/.config/scuttler/scuttle.sh`
 - Bash shell.
-- A locations file.
-  #+beqin_quote
-  ~/.config/scuttler/locations.txt
-  #+end_quote
+  - Source the shell wrapper in `.bashrc`: `source "$HOME/.config/scuttler/scuttle.sh"`
+- A locations file in `~/.config/scuttler/locations.txt`
 
-* Features
-All files are kept in:
-#+begin_quote
-~/.config/scuttler/
-#+end_quote
+# Features
+All files are kept in: `~/.config/scuttler/`
 It includes, Locations list and shell wrapper.
 
-** Locations
+## Locations
 The locations are a static list.
-We can freely add and remove locations.
+We can freely add and remove from the locations file.
 
-** Navigation
+## Navigation
 The tool focuses on static locations as a way to get around quickly.
 
-Then to ~cd~ into another directory, if a location is added, we can:
-#+begin_quote
-cd @"location"
-#+end_quote
+To `cd` into another directory, if a location is added, we can: `cd @"location"`.
 The tool will always look for a location before resolving a potential path.
 
-* Improvements
+# Improvements
 - Add function to add/remove locations from CLI
 - Add Piping handling.
 - Add locations type e.g ssh location.

@@ -9,7 +9,7 @@ cd() {
 
         [ -n "$destination" ] || return 1
 
-        builtin cd -- "$destination"
+        builtin cd -- "$destination" || return 1
 
         # Print new current dir
         pwd
@@ -18,33 +18,39 @@ cd() {
     fi
 }
 
+_scuttler_complete() {
+    local cur search path loc fav
 
-#_cw_complete() {
-#    local cur
-#    cur="${COMP_WORDS[COMP_CWORD]}"
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    COMPREPLY=()
 
-#    COMPREPLY=()
+    # @location completion
+    if [[ "$cur" == @* ]]; then
+        search="${cur#@}"
 
-    #Filesystem: files + directories
-#    while IFS= read -r path; do
-#       if [ -d "$path" ]; then
-#           COMPREPLY+=("$path/")  # add trailing slash for directories
-#       else
-#            COMPREPLY+=("$path")   # keep files as-is
-#        fi
-#    done < <(compgen -f -- "$cur")
+        while IFS= read -r loc; do
+            case "$loc" in
+                loc:*)
+                    fav="${loc#loc:}"
+                    COMPREPLY+=("@$fav")
+                    ;;
+            esac
+        done < <(scuttler --complete "$search" 2>/dev/null)
 
-    #Favourites from Rust binary
-#    while IFS= read -r fav; do
-#        case "$fav" in
-#            fav:*)
-#                fav="${fav#fav:}"
-#                COMPREPLY+=("$fav")   # NEVER add slash
-#                ;;
-#        esac
-#    done < <(command -p cw --complete "$cur" 2>/dev/null)
-#}
+    else
+        # Filesystem completion
+        while IFS= read -r path; do
+            if [ -d "$path" ]; then
+                COMPREPLY+=("$path/")
+            else
+                COMPREPLY+=("$path")
+            fi
+        done < <(compgen -f -- "$cur")
+    fi
 
+    return 0
+}
 
-# Bind it to your cw function
-#complete -o nospace -F _cw_complete cw
+# Register completion for the cd wrapper
+complete -o filenames -F _scuttler_complete cd
+

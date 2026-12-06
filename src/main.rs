@@ -10,13 +10,18 @@ struct Cli {
     cwd: PathBuf,
     #[arg(hide = true, long)]
     complete: Option<String>,
-    /// Favourite or Path
+    /// Location
     #[arg(value_name = "TARGET")]
     target: Option<String>,
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
+
+    if let Some(partial) = cli.complete {
+        handle_completion(partial);
+        return Ok(());
+    }
 
     //Saved location
     if let Some(target) = cli.target {
@@ -58,6 +63,17 @@ fn get_location_list() -> Vec<PathBuf> {
     }
 }
 
+fn get_location_names() -> Vec<String> {
+    let loc_list = get_location_list();
+    let loc_names: Vec<String> = loc_list
+        .iter()
+        .filter_map(|p| p.file_name())
+        .filter_map(|name| name.to_str())
+        .map(|s| s.to_string())
+        .collect::<Vec<String>>();
+    loc_names
+}
+
 fn check_location(target: String) -> Option<PathBuf> {
     let fav_upper = target.to_ascii_uppercase();
     let fav_list = get_location_list();
@@ -71,4 +87,13 @@ fn check_location(target: String) -> Option<PathBuf> {
         })
         .cloned();
     path
+}
+
+fn handle_completion(partial: String) {
+    let partial_upper = partial.to_uppercase();
+    for loc in get_location_names() {
+        if loc.to_uppercase().starts_with(&partial_upper) {
+            println!("loc:{loc}");
+        }
+    }
 }

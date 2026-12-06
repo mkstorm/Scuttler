@@ -26,12 +26,13 @@ To `cd` into another directory, if a location is added, we can: `cd @"location"`
 ![image](/images/navigation.png)
 
 The tool will always look for a location before resolving a potential path.
+The same goes for tab completions, it will try to autocomplete a location before local path. Though for the autocompletion for the locations to work, it is still needed to add the `@` before pressing tab.
 
 # Improvements
 - Add function to add/remove locations from CLI
 - Add Piping handling.
 - Add locations type e.g ssh location.
-- Add completion
+- ~Add completion~
 - Add files as locations
 - Add visited locations tracking
   - Add fzf support for locations

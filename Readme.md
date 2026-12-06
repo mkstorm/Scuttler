@@ -23,6 +23,7 @@ The tool focuses on static locations as a way to get around quickly.
 
 To `cd` into another directory, if a location is added, we can: `cd @"location"`.
 ![image](/images/navigation.png)
+
 The tool will always look for a location before resolving a potential path.
 
 # Improvements
